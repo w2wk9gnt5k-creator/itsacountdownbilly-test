@@ -58,12 +58,12 @@ main{position:relative;z-index:5;width:min(92vw,1050px);display:flex;flex-direct
       <div class="group"><div class="digits" id="seconds"></div><div class="labels">SEC</div></div>
     </div>
   </section>
-  <div class="date">16.12.2026&nbsp; // &nbsp;00:00:00&nbsp; MSK (UTC+3)</div>
+  <div class="date" id="date">16.12.2026&nbsp; // &nbsp;00:00:00&nbsp; MSK (UTC+3)</div>
   <div class="status" id="status">ОЖИДАНИЕ СИГНАЛА...</div>
   <section id="reveal"><h2>СИГНАЛ ПОЛУЧЕН</h2><div id="reveal-content">Здесь появится сюрприз.</div></section>
 </main>
 <script>
-const target = Date.now() + 60 * 1000; // 00:00:00 16.12.2026 по Москве
+const target = Date.now() + 10 * 1000; // 00:00:00 16.12.2026 по Москве
 const revealUrl = "";   // Позже вставь сюда ссылку
 const revealImage = "reveal.jpeg"; // Позже вставь сюда путь или URL картинки
 const patterns={
@@ -82,6 +82,7 @@ function setGroup(id,value){
  String(value).split('').forEach(n=>el.appendChild(makeDigit(n)));
 }
 function finish(){
+  document.getElementById('date').textContent = 'HAPPY BIRTHDAY, BILLY';
  document.getElementById('status').textContent='СИГНАЛ ПОЛУЧЕН';
  const reveal=document.getElementById('reveal');reveal.style.display='block';
  const content=document.getElementById('reveal-content');content.replaceChildren();
