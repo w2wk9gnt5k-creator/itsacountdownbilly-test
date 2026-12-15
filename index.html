@@ -6,6 +6,23 @@
 <meta name="theme-color" content="#050506">
 <title>COUNTDOWN // 16.12.2026</title>
 <style>
+  .card-link{
+  display:none;
+  margin-top:22px;
+  padding:12px 20px;
+  color:#ff454b;
+  border:1px solid rgba(255,30,30,.6);
+  font: bold 15px monospace;
+  letter-spacing:.15em;
+  text-decoration:none;
+  cursor:pointer;
+  transition:.2s;
+}
+.card-link:hover{
+  background:rgba(255,30,30,.15);
+  text-shadow:0 0 10px #ff454b;
+  box-shadow:0 0 15px rgba(255,30,30,.3);
+}
 :root{--red:#ff171d;--red-dim:#69090d}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;min-height:100%;background:#030406;color:#fff}
@@ -72,6 +89,7 @@ main{position:relative;z-index:5;width:min(92vw,1050px);display:flex;flex-direct
     </div>
   </section>
   <div class="date" id="date">16.12.2026&nbsp; // &nbsp;00:00:00&nbsp; MSK (UTC+3)</div>
+  <a class="card-link" href="#" id="card-link">ПОЛУЧИТЬ ОТКРЫТКУ</a>
   <div class="status" id="status">ОЖИДАНИЕ СИГНАЛА...</div>
   <section id="reveal"><h2>СИГНАЛ ПОЛУЧЕН</h2><div id="reveal-content">Здесь появится сюрприз.</div></section>
 </main>
@@ -96,6 +114,7 @@ function setGroup(id,value){
 }
 function finish(){
   document.getElementById('date').textContent = 'HAPPY BIRTHDAY, BILLY';
+  document.getElementById('card-link').style.display = 'inline-block';
  document.getElementById('status').textContent='СИГНАЛ ПОЛУЧЕН';
  const reveal=document.getElementById('reveal');reveal.style.display='block';
  const content=document.getElementById('reveal-content');content.replaceChildren();
