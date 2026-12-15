@@ -34,6 +34,49 @@ body{
   overflow-y:auto;
   font-family:Arial,Helvetica,sans-serif;
 }
+  #postcard-modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:rgba(0,0,0,.92);
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  box-sizing:border-box;
+}
+
+.postcard-window{
+  position:relative;
+  width:min(100%,650px);
+  max-height:90vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.postcard-window img{
+  display:block;
+  max-width:100%;
+  max-height:85vh;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+}
+
+#close-postcard{
+  position:absolute;
+  top:-18px;
+  right:-8px;
+  z-index:2;
+  border:1px solid #ff454b;
+  background:#030406;
+  color:#ff454b;
+  font-size:30px;
+  width:42px;
+  height:42px;
+  cursor:pointer;
+}
 .bg{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 48%,#171719 0%,#07080b 58%,#020306 100%);z-index:0}
 .skull{position:fixed;z-index:1;width:min(82vw,900px);height:min(82vh,900px);left:50%;top:49%;transform:translate(-50%,-50%);object-fit:contain;opacity:.34;filter:grayscale(1) contrast(1.3) brightness(.9);mix-blend-mode:screen;pointer-events:none}
 .scanlines{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.27;background:repeating-linear-gradient(to bottom,transparent 0px,rgba(255,255,255,.10) 1px,transparent 2px,transparent 4px)}
@@ -135,6 +178,34 @@ function tick(){
  setGroup('seconds',String(seconds).padStart(2,'0'));
 }
 tick();const loop=setInterval(tick,250);
+  const postcardModal = document.getElementById('postcard-modal');
+
+document.getElementById('card-link').addEventListener('click', function(e){
+  e.preventDefault();
+  postcardModal.style.display = 'flex';
+});
+
+document.getElementById('close-postcard').addEventListener('click', function(){
+  postcardModal.style.display = 'none';
+});
+
+postcardModal.addEventListener('click', function(e){
+  if(e.target === postcardModal){
+    postcardModal.style.display = 'none';
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    postcardModal.style.display = 'none';
+  }
+});
 </script>
+  <div id="postcard-modal">
+  <div class="postcard-window">
+    <button id="close-postcard" aria-label="Закрыть">×</button>
+    <img src="postcard.png" alt="Записка для Билли">
+  </div>
+</div>
 </body>
 </html>
